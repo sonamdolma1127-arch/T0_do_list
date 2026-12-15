@@ -1,0 +1,47 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+</head>
+<link rel="stylesheet" href="{% static "css/edit.css" %}">
+<body>
+
+    <h1>Edit Task</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Task:</label>
+        <input type="text" name="task" value="{{ week.task }}" required>
+        <br><br>
+
+        <label>Date:</label>
+        <input type="date" name="date" value="{{ week.date|date:'Y-m-d' }}">
+        <br><br>
+
+        <label>Priority:</label>
+        <select name="priority">
+            <option value="low" {% if week.priority == 'low' %}selected{% endif %}>Low</option>
+            <option value="medium" {% if week.priority == 'medium' %}selected{% endif %}>Medium</option>
+            <option value="high" {% if week.priority == 'high' %}selected{% endif %}>High</option>
+        </select>
+        <br><br>
+
+        <label>Complete:</label>
+        <select name="complete">
+            <option value="complete" {% if week.complete == 'complete' %}selected{% endif %}>Complete</option>
+            <option value="incomplete" {% if week.complete == 'incomplete' %}selected{% endif %}>Incomplete</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Update</button>
+        <a href="{% url 'week' %}">Cancel</a>
+
+    </form>
+
+</body>
+</html>
